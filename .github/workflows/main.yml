@@ -18,8 +18,8 @@ jobs:
       - name: Download tModLoader
         shell: pwsh
         run: |
-          $release = Invoke-RestMethod -Uri"https://github.com"
-         
+          $url = "https://api.github.com/repos/" + "tModLoader/tModLoader/releases/latest"
+          $release = Invoke-RestMethod -Uri $url
           $asset = $release.assets | Where-Object { $_.name -eq "tModLoader.zip" }
           Invoke-WebRequest -Uri $asset.browser_download_url -OutFile "tModLoader.zip"
           Expand-Archive -Path "tModLoader.zip" -DestinationPath "tModLoader"
